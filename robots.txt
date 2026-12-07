@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /pvt/
 Sitemap: https://swingandsnap.com/sitemap.xml

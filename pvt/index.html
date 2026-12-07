@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PVT Canada 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, factuel, un seul verdict lisible en une seconde.
+   IDEA: un panneau d'affichage d'aéroport / tampon de visa : un statut géant.
+   PICTURE: la feuille d'érable + grand tampon de statut + frise en 3 étapes.
+   COLOUR and TYPE: blanc, noir, rouge Canada #d52b1e ; Archivo large 800.
+   LAYOUT: bande rouge pleine largeur, statut énorme, frise, liens, historique. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a5a5a5);--line:light-dark(#e2e2e2,#2a2a2a);--red:#d52b1e;--panel:light-dark(#f6f5f3,#1a1a1a);--ok:light-dark(#0b7a3b,#3ccf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero svg.leaf{position:absolute;right:-60px;top:-40px;width:clamp(220px,40vw,420px);opacity:.16;fill:#fff}
+.hero p{margin:0 0 6px;font-weight:600;opacity:.9}
+.stamp{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(44px,10vw,96px);line-height:1;margin:6px 0 14px;text-wrap:balance}
+.sum{font-size:17px;max-width:62ch;margin:0}
+.meta{margin-top:18px;font-size:14px;opacity:.9}
+h2{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:28px;line-height:1.05;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--ink)}
+.step{padding:14px 12px 14px 0;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{display:block;font-size:17px}
+.step span{font-size:14px;color:var(--mut)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);margin-right:8px;vertical-align:-1px}
+.step.done .dot{background:var(--ok);border-color:var(--ok)}
+.step.now .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.links a{display:block;padding:16px;min-height:44px;background:var(--panel);color:var(--ink);text-decoration:none;border-left:4px solid var(--red)}
+.links a:hover,.links a:focus-visible{outline:2px solid var(--red)}
+.links small{display:block;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.t{white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;margin-top:16px}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.step.now .dot{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 8px transparent}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+  <svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l7 14 8-4-3 20 12-12 3 7 13-2-5 13 6 3-21 17 3 8-21-3 1 22h-6l1-22-21 3 3-8-21-17 6-3-5-13 13 2 3-7 12 12-3-20 8 4z"/></svg>
+  <div class="wrap">
+    <p>PVT Canada 2027 · EIC France</p>
+    <div class="stamp" id="stamp">Chargement…</div>
+    <p class="sum" id="sum">Lecture du dernier relevé.</p>
+    <div class="meta" id="meta"></div>
+    <button id="reload" type="button">Actualiser</button>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>Où en est la saison</h2>
+  <div class="steps" id="steps">
+    <div class="step" data-s="ferme"><b><i class="dot"></i>Saison fermée</b><span>Bassins 2026 fermés le 19 oct. 2026</span></div>
+    <div class="step" data-s="bassins"><b><i class="dot"></i>Bassins ouverts</b><span>On peut créer son profil EIC</span></div>
+    <div class="step" data-s="rondes"><b><i class="dot"></i>Rondes d'invitations</b><span>Les tirages ont commencé</span></div>
+  </div>
+  <p class="note">Ces dernières années, la saison a ouvert entre mi-décembre et fin janvier. En 2026, la première ronde a eu lieu le 19 janvier.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Vérifier à la source</h2>
+  <div class="links">
+    <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/travailler-canada/eic/rondes-invitations.html" target="_blank" rel="noopener"><b>Rondes d'invitations (IRCC)</b><small>Page officielle, mise à jour à chaque tirage</small></a>
+    <a href="https://pvtistes.net/pvt-canada-2027/" target="_blank" rel="noopener"><b>pvtistes.net · PVT Canada 2027</b><small>Actu, quotas et dates en français</small></a>
+    <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/travailler-canada/eic.html" target="_blank" rel="noopener"><b>S'inscrire à EIC</b><small>Portail officiel Expérience internationale Canada</small></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Recevoir l'alerte sur ton téléphone</h2>
+  <p style="margin:0 0 12px;max-width:62ch">Installe l'app gratuite <b>ntfy</b> (Android ou iPhone, sans compte), appuie sur +, et abonne-toi au sujet ci-dessous. Tu recevras une notification dès l'ouverture des bassins et à la première ronde.</p>
+  <div class="links">
+    <a href="https://ntfy.sh/pvt-ca-ef37724e25b8" target="_blank" rel="noopener"><b>pvt-ca-ef37724e25b8</b><small>Sujet ntfy à copier dans l'app (ou ouvrir dans le navigateur)</small></a>
+    <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener"><b>ntfy sur Google Play</b><small>Pense à retirer l'optimisation batterie</small></a>
+    <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener"><b>ntfy sur l'App Store</b><small>Pour les amis sur iPhone</small></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Historique des vérifications</h2>
+  <table class="stack"><thead><tr><th>Date</th><th>Statut</th><th>Détail</th></tr></thead><tbody id="hist"><tr><td colspan="3">Aucun relevé pour l'instant.</td></tr></tbody></table>
+  <p class="note">Relevés faits automatiquement par Claude à 9h et 18h, quand le Mac est allumé. Page mise à jour automatiquement.</p>
+</div></section>
+
+<script>
+{
+const LABEL={ferme:"Pas encore ouvert",bassins:"Bassins ouverts",rondes:"Rondes en cours"};
+const ORDER=["ferme","bassins","rondes"];
+const $=id=>document.getElementById(id);
+const fmt=s=>{const d=new Date(s);return isNaN(d)?String(s||""):d.toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function showStatus(st){
+  const stage=ORDER.includes(st.stage)?st.stage:"ferme";
+  $("stamp").textContent=LABEL[stage];
+  $("sum").textContent=st.summary||"";
+  const bits=[];
+  if(st.checkedAt)bits.push("Dernière vérification : "+fmt(st.checkedAt));
+  if(st.quotaFrance)bits.push("Quota France : "+st.quotaFrance);
+  if(st.lastRound)bits.push("Dernière ronde : "+st.lastRound);
+  $("meta").textContent=bits.join(" · ");
+  const i=ORDER.indexOf(stage);
+  document.querySelectorAll(".step").forEach(el=>{const j=ORDER.indexOf(el.dataset.s);el.className="step"+(j<i?" done":j===i?" now":"")});
+}
+function showHist(rows){
+  if(!rows.length)return;
+  $("hist").innerHTML=rows.map(r=>`<tr><td class="t">${esc(fmt(r.at))}</td><td>${esc(LABEL[r.stage]||r.stage)}</td><td>${esc(r.note)}</td></tr>`).join("");
+}
+function offline(msg){$("stamp").textContent="Statut indisponible";$("sum").textContent=msg;}
+
+async function load(){
+  try{
+    const r=await fetch("status.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    if(d.current&&d.current.stage)showStatus(d.current);else offline("Premier relevé à venir (9h ou 18h).");
+    showHist(Array.isArray(d.checks)?d.checks.slice(0,20):[]);
+  }catch(e){offline("Relevé indisponible. Les liens ci-dessous marchent toujours.");}
+}
+$("reload").addEventListener("click",load);
+load();
+}
+</script>
+</body>
+</html>
